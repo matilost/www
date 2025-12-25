@@ -2,15 +2,22 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0d0d0d">
     <title>Wielowymiarowość – Interaktywne doświadczenie</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
         }
 
         :root {
@@ -32,6 +39,8 @@
             color: var(--text-primary);
             overflow-x: hidden;
             line-height: 1.7;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         /* Canvas */
@@ -130,6 +139,7 @@
             border-left: 1px solid var(--border);
             z-index: 100;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             padding: 2rem;
         }
@@ -186,6 +196,7 @@
             margin-bottom: 1.5rem;
             color: var(--accent);
             letter-spacing: 0.05em;
+            padding-right: 3rem;
         }
 
         #sidebar h3 {
@@ -211,8 +222,10 @@
             border: 1px solid var(--border);
             color: var(--text-dim);
             font-size: 1.2rem;
-            width: 35px;
-            height: 35px;
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
             cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
@@ -244,6 +257,7 @@
             visibility: hidden;
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         /* Custom scrollbar for modals */
@@ -322,6 +336,7 @@
             display: block;
             margin: 2rem auto 0;
             padding: 0.8rem 3rem;
+            min-height: 44px;
             background: var(--accent);
             border: none;
             color: white;
@@ -442,37 +457,149 @@
         }
 
         @media (max-width: 768px) {
+            /* Article screen - mobile optimized */
+            #intro-screen {
+                padding: 0 !important;
+            }
+
+            #intro-screen > div {
+                padding: 2rem 1.5rem !important;
+                max-width: 100% !important;
+            }
+
             #intro-screen h1 {
-                font-size: 2rem;
+                font-size: 2rem !important;
+                letter-spacing: 0.1em !important;
             }
 
-            #intro-screen .intro-text {
+            #intro-screen article {
+                font-size: 1rem !important;
+                line-height: 1.7 !important;
+            }
+
+            #intro-screen h3 {
+                font-size: 1.1rem !important;
+                margin: 2rem 0 1rem !important;
+            }
+
+            #intro-screen p {
+                margin-bottom: 1.2rem !important;
+            }
+
+            #start-btn {
+                padding: 1rem 2rem !important;
+                font-size: 0.9rem !important;
+                letter-spacing: 0.1em !important;
+            }
+
+            /* Sidebar mobile */
+            #sidebar {
+                padding: 1.5rem;
+            }
+
+            #sidebar h2 {
+                font-size: 1.3rem;
+            }
+
+            #sidebar h3 {
                 font-size: 1rem;
+                margin: 1.5rem 0 0.8rem;
             }
 
+            #sidebar p {
+                font-size: 0.95rem;
+                margin-bottom: 1rem;
+            }
+
+            /* Discovery modals - mobile */
             .discovery-modal {
-                padding: 2rem;
+                padding: 2rem 1.5rem;
                 width: 95%;
+                max-height: 80vh;
             }
 
             .discovery-modal h2 {
                 font-size: 1.5rem;
             }
 
+            .discovery-modal .shape-icon {
+                font-size: 3rem;
+            }
+
+            .discovery-modal p {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .modal-ok-btn {
+                padding: 0.7rem 2rem;
+                font-size: 0.85rem;
+            }
+
+            /* Instructions - hide on mobile */
             #instructions {
                 display: none;
             }
 
+            /* Status indicator - mobile */
             #status-indicator {
                 bottom: 1rem;
                 padding: 0.8rem 1.5rem;
+                left: 1rem;
+                right: 1rem;
+                transform: none;
+            }
+
+            #status-indicator .current-shape {
+                font-size: 1rem;
+            }
+
+            #status-indicator .label,
+            #status-indicator .progress {
+                font-size: 0.7rem;
+            }
+
+            /* Sidebar toggle mobile */
+            #sidebar-toggle {
+                top: 1rem;
+                right: 1rem;
+                padding: 0.6rem 1rem;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra small phones */
+            #intro-screen h1 {
+                font-size: 1.6rem !important;
+            }
+
+            #intro-screen article {
+                font-size: 0.95rem !important;
+            }
+
+            #start-btn {
+                padding: 0.9rem 1.5rem !important;
+                font-size: 0.85rem !important;
+            }
+
+            .discovery-modal {
+                padding: 1.5rem 1rem;
+            }
+
+            .discovery-modal h2 {
+                font-size: 1.3rem;
+            }
+
+            .discovery-modal p {
+                font-size: 0.95rem;
             }
         }
     </style>
 </head>
 <body>
     <!-- Article Screen (Start) -->
-    <div id="intro-screen" style="overflow-y: auto; max-height: 100vh;">
+    <div id="intro-screen" style="overflow-y: auto; max-height: 100vh; -webkit-overflow-scrolling: touch;">
         <div style="max-width: 800px; margin: 0 auto; padding: 4rem 2rem;">
             
             <!-- Decorative header -->
@@ -502,7 +629,7 @@
                 <!-- CTA button w połowie tekstu -->
                 <div style="text-align: center; margin: 3rem 0; padding: 2rem 0;">
                     <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--accent-dim), transparent); margin-bottom: 2rem;"></div>
-                    <button id="start-btn" style="background: var(--accent); border: none; color: white; padding: 1.2rem 3rem; font-size: 1rem; cursor: pointer; font-family: 'Cinzel', serif; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.15em; box-shadow: 0 4px 20px rgba(111, 163, 239, 0.3);">Przejdź do eksperymentu</button>
+                    <button id="start-btn" style="background: var(--accent); border: none; color: white; padding: 1.2rem 3rem; min-height: 44px; font-size: 1rem; cursor: pointer; font-family: 'Cinzel', serif; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.15em; box-shadow: 0 4px 20px rgba(111, 163, 239, 0.3);">Przejdź do eksperymentu</button>
                     <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-dim);">lub naciśnij <kbd style="display: inline-block; padding: 0.2rem 0.6rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 3px; font-family: monospace; color: var(--accent);">Enter</kbd></p>
                     <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--accent-dim), transparent); margin-top: 2rem;"></div>
                 </div>
